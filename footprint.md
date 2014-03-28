@@ -14,3 +14,7 @@ l  仅从上面的调用方式就可以看出epoll比select/poll的一个优势�
 
 在linux中，存在一个kswapd的内核线程，当linux回收存放分页的时候，kswapd线程将会遍历一张shrinker链表，并执行回调。
 函数balance_pgdat()是kswapd入口函数,它主要调用的函数是 shrink_zone() 和 shrink_slab().函数 shrink_slab() 是用来回收磁盘缓存所占用的页面的。Linux 操作系统并不清楚这类页面是如何使用的，所以如果希望操作系统回收磁盘缓存所占用的页面，那么必须要向操作系统内核注册 shrinker 函数，shrinker 函数会在内存较少的时候主动释放一些该磁盘缓存占用的空间。函数 shrink_slab() 会遍历 shrinker 链表，从而对所有注册了 shrinker 函数的磁盘缓存进行处理。
+
+14/3/28 Perf 
+Perf is a profiler tool for Linux 2.6+ based systems that abstracts away CPU hardware differences in Linux performance measurements and presents a simple commandline interface.
+https://perf.wiki.kernel.org/index.php/Tutorial
