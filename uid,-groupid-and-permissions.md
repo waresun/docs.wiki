@@ -27,7 +27,9 @@ bionic/libc/bionic/stubs.cpp则fake了uid/gid到pwd的接口，所以android没�
 
 3. init启动的system server进程也通过setuid/setgid修改uid/gid，但是uid/gid写死在函数参数里
 
-    --setuid=1000,--setgid=1000,--setgroups=1001,1002,1003,1004,1005,1006,1007,1008,1009,1010,3001,3002,3003
+    --setuid=1000,--setgid=1000,--setgroups=1001,1002,1003,1004,1005,1006,1007,1008,1009,1010,3001,3002,3003, --capabilities=130104352,130104352
+
+    capabilities指定了它具有部分root权限
 
 4. 用户程序的uid/gid在安装时分配
 
