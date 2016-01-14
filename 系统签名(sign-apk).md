@@ -10,4 +10,5 @@ openssl pkcs12 -export -in platform.x509.pem -inkey shared.priv.pem -out shared.
 keytool -importkeystore -deststorepass android -destkeypass android -destkeystore debug.keystore -srckeystore shared.pk12 -srcstoretype PKCS12 -srcstorepass android -alias androiddebugkey
 
 5.导入eclipse or IntelliJ
-或者signapk.jar，如java -jar signapk.jar platform.x509.pem platform.pk8 *.apk **.apk
+也可以直接签名：
+java -jar out/host/linux-x86/framework/signapk.jar platform.x509.pem platform.pk8 XXXX.apk XXXX-signed.apk
