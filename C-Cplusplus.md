@@ -23,6 +23,6 @@ C不支持"C"关键字，所以需要包一个_cplusplus宏。C++为了支持函
 ### android NDK支持C++ 11：
 在Application.mk中指明：
 
-NDK_TOOLCHAIN_VERSION=4.8
+``NDK_TOOLCHAIN_VERSION=4.8``
 
-APP_CPPFLAGS := -std=c++11
+``APP_CPPFLAGS := -std=c++11``
