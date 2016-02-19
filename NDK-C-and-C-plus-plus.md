@@ -4,8 +4,10 @@
 3.  配置c/c++ General中的paths and Symbols，在includes第一行中增加ndk的各个头文件路径，比如$NDK/platforms/android-21/arch-arm/usr/include。（现在eclipse就不会报错了）
 
 # 项目配置文件
-ndk-build必须的工程文件：ndk-build必须有jni/Android.mk
-1. Android.mk文件内容
+ndk-build必须的工程文件：jni/Android.mk
+
+## 1. Android.mk文件内容
+
 * 生成可执行文件：
 
 ``LOCAL_CFLAGS += -pie -fPIE``
@@ -24,7 +26,14 @@ ndk-build必须的工程文件：ndk-build必须有jni/Android.mk
 
 ``LOCAL_CPPFLAGS += -frtti``
 
-2. jni/Application.mk文件内容(可选)
+## 2. jni/Application.mk文件内容(可选)
+
+* android NDK支持C++ 11：
+
+``NDK_TOOLCHAIN_VERSION=4.8``
+
+``APP_CPPFLAGS := -std=c++11``
+
 * C++库选项（默认是最小的C++库）：
 
 ``APP_STL := stlport_static`` （标准库）
@@ -37,4 +46,3 @@ ndk-build必须的工程文件：ndk-build必须有jni/Android.mk
 
 ``APP_PLATFORM := android-21``
 ``APP_ABI := arm x86``
-
