@@ -20,9 +20,7 @@ C语言中的库的头文件可以直接应用于C++的源程序中（如使用`
 ``#endif``
 
 C不支持"C"关键字，所以需要包一个_cplusplus宏。C++为了支持函数重载，编译后的符号名由函数名+参数类型们构成（不同与C仅有函数名），_func-name_type1_type2 vs. _func-name。因此需要用“C“关键字告诉C++编译器，不要按照重载函数方式去编译函数。
-### android NDK支持C++ 11：
-在Application.mk中指明：
-
-``NDK_TOOLCHAIN_VERSION=4.8``
-
-``APP_CPPFLAGS := -std=c++11``
+# eclipse集成开发环境
+1.  安装插件CDT。在eclipse Help菜单下install New Software安装
+2.  如果要很好地支持C++11, 则升级GCC & G++到4.7以上 （比如std::begin, std::end）
+3.  修改c++ project include
