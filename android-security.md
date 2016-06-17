@@ -28,7 +28,7 @@
 
   3.1-3.6构成MAC
 
-4.权限设置
+4.permissions使用流程
 
      4.1 exported attribute to make components be public vs. private
 
@@ -39,3 +39,12 @@
     4.4 Other Permission Enforcement, Context.checkCallingPermission()in service, Context.checkPermission etc
 
     4.5 URI Permissions:Intent.FLAG_GRANT_READ_URI_PERMISSION along with android:grantUriPermissions或者grant-uri-permissions标签
+
+5.权限授权相关
+  5.1 Permission的保护等级决定授权结果。permission的保护等级通过protectionLevel属性设置, 共有4种: normal,dangerous,signature,signatureOrSystem. 除了dangerous当sdk>23且targetSDK>23时是动态授权，其他都是安装时授权。
+  5.2 针对动态授权， 系统新增了API。
+        ContextCompat.checkSelfPermission
+        ActivityCompat.shouldShowRequestPermissionRationale
+        ActivityCompat.requestPermissions
+        FragmentCompat.requestPermissions
+        onRequestPermissionsResult
