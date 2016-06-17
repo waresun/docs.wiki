@@ -10,7 +10,7 @@
 
     3，把APK的源码放到packages/apps/目录下，用mm进行编译。eclipse编译不需要2-3步骤。
 
-  2.2 在安装的时候，Android会给每个程序分配一个不同的Linux用户身份(UID)。
+  2.2 在安装的时候，Android会给每个程序分配一个不同的Linux用户身份(UID)。uid, gid的分配也涉及到permissions,参见《ui, groupid and permissions》章节。
 
 3. ICC level protection是源自/dev/binder必须任何进程可读写，安全前者cover不到，依赖permission机制。permission就是个label。
 
@@ -18,7 +18,7 @@
 
   3.2 应用在AndroidManifest.xml里申请需要的权限。为组件设定权限
 
-  3.3 安装时自定义权限进入package的permissions这个 list结构中和全局的mSettings.mPermissions。申请的权限进入package的grantedPermissions。设定的权限进入aInfo.permission
+  3.3 安装时自定义权限进入package的permissions这个list结构中和全局的mSettings.mPermissions。申请的权限进入package的grantedPermissions。设定的权限进入aInfo.permission
 
   3.4 packageManager service数据结构mSettings.mUserIds维护uid和packageSetting的索引
 
