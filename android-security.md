@@ -43,6 +43,7 @@
 5.权限授权相关
   5.1 Permission的保护等级决定授权结果。permission的保护等级通过protectionLevel属性设置, 共有4种: normal,dangerous,signature,signatureOrSystem. 除了dangerous当sdk>23且targetSDK>23时是动态授权，其他都是安装时授权。
   5.2 针对动态授权， 系统新增了API。
+
         ContextCompat.checkSelfPermission
         ActivityCompat.shouldShowRequestPermissionRationale
         ActivityCompat.requestPermissions
