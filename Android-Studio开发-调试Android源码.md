@@ -1,4 +1,5 @@
 原始文档：http://www.cnblogs.com/Lefter/p/4176991.html
+
 一、修改Android Studio(以下简称AS)的内存配置
 
 因为在导入源码时需要消耗大量内存，所以先修改IDEA_HOME/bin/studio64.vmoptions(x86的机器修改studio.vmoptions)中-Xms和-Xmx的值。文档中使用的是748m, 可自行修改。
