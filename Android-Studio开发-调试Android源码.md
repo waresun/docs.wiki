@@ -3,6 +3,7 @@
 一、修改Android Studio(以下简称AS)的内存配置
 
 因为在导入源码时需要消耗大量内存，所以先修改IDEA_HOME/bin/studio64.vmoptions(x86的机器修改studio.vmoptions)中-Xms和-Xmx的值。文档中使用的是748m, 可自行修改。
+
 二、配置AS的JDK、SDK
 
 在IDE中添加一个没有classpath的JDK, 这样可以确保使用源码里的库文件
@@ -24,6 +25,7 @@ development/tools/idegen/idegen.sh
 等待出现类似下面的结果:
 
 Read excludes: 5ms
+
 Traversed tree: 44078ms
 
 这时会在源码的根目录下生成android.ipr和android.iml两个IntelliJ IDEA(AS是基于IntelliJ IDEA社区版开发的)的配置文件
@@ -32,9 +34,11 @@ Tips：
 
 AS在导入代码时比较慢，建议先修改android.iml，将自己用不到的代码exclude出去.可以仿照过滤.repo文件夹的语法,如:
 
-<excludeFolder url="file://$MODULE_DIR$/.repo" />
-<excludeFolder url="file://$MODULE_DIR$/abi" />
-<excludeFolder url="file://$MODULE_DIR$/art" />
+
+    <excludeFolder url="file://$MODULE_DIR$/.repo" />
+    <excludeFolder url="file://$MODULE_DIR$/abi" />
+    <excludeFolder url="file://$MODULE_DIR$/art" />
+
 
 删除掉所有不需要的module-library项 PS：感谢 @dezng 的建议
 
