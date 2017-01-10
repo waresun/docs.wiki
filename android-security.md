@@ -41,11 +41,17 @@
     4.5 URI Permissions:Intent.FLAG_GRANT_READ_URI_PERMISSION along with android:grantUriPermissions或者grant-uri-permissions标签
 
 5.权限授权相关
-  5.1 Permission的保护等级决定授权结果。permission的保护等级通过protectionLevel属性设置, 共有4种: normal,dangerous,signature,signatureOrSystem. 除了dangerous当sdk>23且targetSDK>23时是动态授权，其他都是安装时授权。
-  5.2 针对动态授权， 系统新增了API。
+    5.1 Permission的保护等级决定授权结果。permission的保护等级通过protectionLevel属性设置, 共有4种: normal,dangerous,signature,signatureOrSystem. 除了dangerous当sdk>23且targetSDK>23时是动态授权，其他都是安装时授权。
+    5.2 针对动态授权， 系统新增了API。
 
         ContextCompat.checkSelfPermission
         ActivityCompat.shouldShowRequestPermissionRationale
         ActivityCompat.requestPermissions
         FragmentCompat.requestPermissions
         onRequestPermissionsResult
+
+6. 另一个易混淆的概念：AppOps
+    6.1 后引入的AppOps不是对”权限“的管理，而是对”动作“的管理。permissions和Operations平行。AppOps也许会读取权限授权信息去授权应用某些动作。
+    6.2 AppOps将管理数据保存在静态文件/data/system/appops.xml中，Operations的定义码位于AppOpsManager.java
+    6.3 结构图
+![AppOps](https://github.com/waresun/docs/blob/master/1469773206868.png)
