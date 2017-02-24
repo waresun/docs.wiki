@@ -1,3 +1,29 @@
+# Android code:
+In framework/base/core/jni/android_os_Debug.cpp read_mapinfo method shows how to parse smaps:
+
+
+                        } else if ((strstr(name, "/dev/ashmem/dalvik-alloc space") == name) ||
+                                   (strstr(name, "/dev/ashmem/dalvik-main space") == name)) {
+                            // This is the regular Dalvik heap.
+                            whichHeap = HEAP_DALVIK;
+                            subHeap = HEAP_DALVIK_NORMAL;
+            ....
+            } else if (line[0] == 'R' && sscanf(line, "Rss: %d kB", &temp) == 1) {
+                /* resident = temp; */
+            } else if (line[0] == 'P' && sscanf(line, "Pss: %d kB", &temp) == 1) {
+                pss = temp;
+            ....
+            } else if (line[0] == 'P' && sscanf(line, "Private_Dirty: %d kB", &temp) == 1) {
+                private_dirty = temp;
+
+            ....
+            stats[whichHeap].pss += pss;
+            stats[whichHeap].swappablePss += swappable_pss;
+            stats[whichHeap].privateDirty += private_dirty;
+
+以上代码将/dev/ashmem/dalvik-alloc类型的Pss和Shared_Dirty计入Dalvik Heap
+
+
 # Reference:
 Memory Usage with smaps
 
