@@ -151,3 +151,34 @@ set of GIDs (group ids) that is assigned to an application based on the permissi
  framewors/base/services/java/com/android/server/am/ActivityManagerService.java的函数startProcessLocked()，其中取其组信息的具本语句是
 
     mContext.getPackageManager().getPackageGids(app.info.packageName);
+
+## 四 runtime permission
+
+Granting runtime permission on marshmallow for system app:
+
+1. DefaultPermissionGrantPolicy. PackageManagerService.systemReady checks if this user's default runtime permissions are not set yet(i.e. this is a new user), if so, PackageManagerService calls DefaultPermissionGrantPolicy.grantDefaultPermissions() to check/grant permissions:
+
+        public void grantDefaultPermissions(int userId) {
+            grantPermissionsToSysComponentsAndPrivApps(userId);
+            grantDefaultSystemHandlerPermissions(userId);
+        }
+
+There are two cases that your built-in app may be automatically granted with runtime permission.
+
+A> grantPermissionsToSysComponentsAndPrivApps -> will grant runtime permission with FLAG_PERMISSION_SYSTEM_FIXED and FLAG_PERMISSION_GRANTED_BY_DEFAULT.
+
+if your system app has uid<10000, you will be granted with permissions for your user group.
+
+if your system app fits all below conditions, it will be granted the permissions.
+
+    is a privilegedApp (under /system/priv-app/)
+
+    is persistent (android:persistent="true")
+
+    signed with platform signature.
+
+B> grantDefaultSystemHandlerPermissions -> will grant runtime permission with FLAG_PERMISSION_GRANTED_BY_DEFAULT .
+
+If your app is considered as a "default platform handler app", (i.e. your app is "expected to work out-of-the-box", like camera, dialer, SMS, calendar .etc, you can read more in method grantDefaultSystemHandlerPermissions()).
+
+Other than that, your system application needs to ask user for granting dangerous permission, as long as it has targetSdk set to 23.
