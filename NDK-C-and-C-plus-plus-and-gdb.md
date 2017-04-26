@@ -46,3 +46,21 @@ ndk-build必须的工程文件：jni/Android.mk
 
 ``APP_PLATFORM := android-21``
 ``APP_ABI := arm x86``
+
+GDB远程调试：
+
+    1 $ adb shell
+    2 # ps   #查看要调试进程的PID
+    3 # gdbserver :1234 --attach 96   #:1234是端口号，96 是进程ID
+    4 $ adb forward tcp:1234 tcp:1234   #端口映射，将pc机的1234端口映射到手机的1234端口
+    5 $ arm-eabi-gdb
+    6 <gdb> target remote :1234   #连接本地的:1234端口，此端口已经和手机的1234端口做好映射。
+    7 <gdb> file xxx/out/target/xx...xx/symbols/system/bin/mediaserver
+        #加载可执行程序，注意选择symbols下的，如果调试的进程是app进程，
+    这里选择app_process。
+    8 <gdb> set solib-search-path xxx/out/target/xx...xx/symbols/system/lib
+        #加载所有的动态连接库，注意选择symbols下的。
+    9 <gdb> bt   #查看调用堆栈
+    10 <gdb> list xxx/xxx..xxx/xxx.cpp   #查看相关文件
+    11 <gdb> b 100    #在文件的第100行打断点
+    12 <gdb> c    #继续执行程序
