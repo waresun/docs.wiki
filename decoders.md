@@ -54,3 +54,9 @@ In system/priv-app goes:
 -PrebuiltWearsky
 -WristGestureTutorial
 
+
+
+content://com.google.android.wearable.settings/ambient_config
+
+
+
