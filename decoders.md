@@ -1,3 +1,12 @@
+1. out/host/linux_x86/bin目录下获取make_ext4fs、simg2img、mkusering.sh
+
+2. simg2img  system.img  system.img.ext4
+
+3. sudo mount -t ext4 -o loop  system.img.ext4 tmp (解包)
+
+4. sudo make_ext4fs -s -l 239M -a system system.img tmp （打包）
+
+
 1 baksmali x xxxx.odex -d arm -o xxxx/fromodex (arm dir contains all boot-xxx.oat files)
 
 2 smali assemble xxxx/fromodex -o xxxx/classes.dex (now get a dex from odex)
