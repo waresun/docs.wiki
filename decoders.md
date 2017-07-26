@@ -67,5 +67,5 @@ In system/priv-app goes:
 
 content://com.google.android.wearable.settings/ambient_config
 
-
+/etc/sysconfig/cn_google_features.xml
 
