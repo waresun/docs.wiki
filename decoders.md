@@ -1,3 +1,4 @@
+解压system.img
 1. out/host/linux_x86/bin目录下获取make_ext4fs、simg2img、mkusering.sh
 
 2. simg2img  system.img  system.img.ext4
@@ -6,7 +7,7 @@
 
 4. sudo make_ext4fs -s -l 239M -a system system.img tmp （打包）
 
-
+odex dex smali jar之间装换
 1 baksmali x xxxx.odex -d arm -o xxxx/fromodex (arm dir contains all boot-xxx.oat files)
 
 2 smali assemble xxxx/fromodex -o xxxx/classes.dex (now get a dex from odex)
@@ -15,16 +16,17 @@
 
 4 d2j-dex2jar.sh xxxx/classes.dex -o xxxx/classes.jar (translate dex to jar for reading)
 
-5 sysproxyd sysproxy sysproxyd.te kernel+CONFIG_IFB=y
+5 ./dexpatcher [--multi-dex] --api-level 23 -o dir framework-classes2.dex (如果是N以上的库，需要装换一下)
 
-6 SystemServer.java+WearConnectivityService; /system/framework/wear-service.jar; /system//watch_features.xml 
+android wear移植内容：
 
-7 /system/lib/libwear-bluetooth-jni.so
+1. GMS包：gms, gsf, wear.app(watch), wear.app(phone)。需要把gms中的so放好。
 
-8 /system/pri-app/ClockworkSettings
+2. wear.app依赖 clockwork-system.jar, com.google.android.wearable.jar, ClockworkSettings.apk(数据库), /etc/sysconfig/cn_google_features.xml(国内)
 
-9 com.google.android.gms_10.2.98_.apk com.google.android.gsf_7.1.1-25_minAPI25.apk
+3. 设为手表，需要SystemServer.java+WearConnectivityService; /system/framework/wear-service.jar; /system//watch_features.xml， /system/lib/libwear-bluetooth-jni.so， build/../core_minimal.mk(将wear-service.jar加入SYSTEMSERVERCLASSPATH), frameworks/base/core/res/res/values/config.xml（config_defaultUiModeType）
 
+4 sysproxyd sysproxy sysproxyd.te kernel+CONFIG_IFB=y /etc/init/sysproxyd.rc(mode 644)
 
 
 
