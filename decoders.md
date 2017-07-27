@@ -8,6 +8,7 @@
 4. sudo make_ext4fs -s -l 239M -a system system.img tmp （打包）
 
 odex dex smali jar之间装换
+
 1 baksmali x xxxx.odex -d arm -o xxxx/fromodex (arm dir contains all boot-xxx.oat files)
 
 2 smali assemble xxxx/fromodex -o xxxx/classes.dex (now get a dex from odex)
