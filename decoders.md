@@ -9,6 +9,8 @@
 
 odex dex smali jar之间装换
 
+0 java -jar ~/work/tools/smali/oat2dex.jar boot boot-dir(decode all boot's oat includes framework)
+
 1 baksmali x xxxx.odex -d arm -o xxxx/fromodex (arm dir contains all boot-xxx.oat files)
 
 2 smali assemble xxxx/fromodex -o xxxx/classes.dex (now get a dex from odex)
