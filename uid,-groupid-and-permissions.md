@@ -182,3 +182,6 @@ B> grantDefaultSystemHandlerPermissions -> will grant runtime permission with FL
 If your app is considered as a "default platform handler app", (i.e. your app is "expected to work out-of-the-box", like camera, dialer, SMS, calendar .etc, you can read more in method grantDefaultSystemHandlerPermissions()).
 
 Other than that, your system application needs to ask user for granting dangerous permission, as long as it has targetSdk set to 23.
+
+2. storage path
+/data/system/users/0/runtime-permissions.xml
