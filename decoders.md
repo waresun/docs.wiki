@@ -74,3 +74,7 @@ content://com.google.android.wearable.settings/ambient_config
 
 /etc/sysconfig/cn_google_features.xml
 
+
+
+important logs:
+com.google.android.gms.persistent -> WearableService: onConnectedNodes: [Node{
