@@ -1,0 +1,7 @@
+# 代码数据分布
+packages/apps/Settings/src/com/android/settings/bluetooth
+frameworks/base/core/java/android/bluetooth from here to bluetooth via bluetooth_manager
+frameworks/base/services/core/java/com/android/server/ provide binder service bluetooth_manager
+packages/apps/Bluetooth   channel to bt stack
+hardware/libhardware  find bluetooth.default.so
+/system/bt bt stack
