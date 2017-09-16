@@ -21,5 +21,7 @@ find bluetooth.default.so
 * /system/bt
 
 1. bt stack
+   btif hal interface bluetooth.c
 2. BTM_DEF_LOCAL_NAME default name
-3. file storage: btif/src/btif_config.c: CONFIG_FILE_PATH = "/data/misc/bluedroid/bt_config.conf";
+3. file storage
+   btif/src/btif_config.c: CONFIG_FILE_PATH = "/data/misc/bluedroid/bt_config.conf";
