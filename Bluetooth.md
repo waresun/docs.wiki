@@ -14,7 +14,8 @@ provide binder service bluetooth_manager
 
 channel to bt stack
 
-* hardware/libhardware
+* hardware/libhardware/include/hardware/bluetooth.h
+* hardware/qcom/bt
 
 find bluetooth.default.so
 
