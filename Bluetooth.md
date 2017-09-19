@@ -26,3 +26,35 @@ find bluetooth.default.so
 2. BTM_DEF_LOCAL_NAME default name
 3. file storage
    btif/src/btif_config.c: CONFIG_FILE_PATH = "/data/misc/bluedroid/bt_config.conf";
+
+
+
+
+
+
+
+
+
+
+
+bta/dm/bta_dm_act.c:
+BTM_SetDeviceClass (dev_class);
+
+
+stack/btu/btu_hcif.c:
+** Function         btu_hcif_send_cmd
+**
+** Description      This function is called to send commands to the Host Controller.
+
+hci_layer_get_interface()->transmit_command
+
+hci/src/hci_layer.c:
+Android BlueDroid分析: OSI中的reactor的实现与使用分析
+transmit_command->fixed_queue_enqueue
+event_command_ready(fixed_queue_dequeue)->"packet_fragmenter->fragment_and_dispatch"->transmit_fragment--->hal->transmit_data
+
+hci/src/hci_hal_mct.c:
+transmit_data--->vendor
+
+stack/include/hcidefs.h:
+Definitions for Link Control Commands
