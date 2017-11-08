@@ -58,3 +58,7 @@ transmit_data--->vendor
 
 stack/include/hcidefs.h:
 Definitions for Link Control Commands
+
+
+## Control log out:
+/etc/bluetooth/bt_stack.conf
