@@ -42,11 +42,8 @@ find bluetooth.default.so
 
 
 
-
-
-
-
 bta/dm/bta_dm_act.c(蓝牙设备的DevClass): 
+
 BTM_SetDeviceClass (dev_class); 默认值在BTA_DM_COD常量中
 
 
