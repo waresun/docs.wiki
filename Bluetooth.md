@@ -68,3 +68,9 @@ Definitions for Link Control Commands
 
 ## Control log out:
 /etc/bluetooth/bt_stack.conf
+
+
+## UUIDS
+1. 写BTM_AddEirService
+
+2. 读BTM_GetEirSupportedServices
