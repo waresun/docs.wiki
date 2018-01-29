@@ -22,3 +22,5 @@
 # Framework层
 * RILJ和IMS位于frameworks/opt/telephony
 * 高通的ims位于vendor/qcom/proprietary/telephony-apps/ims
+# PhoneApp
+* 位于packages/services/Telephony
