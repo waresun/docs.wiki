@@ -22,6 +22,10 @@
 # Framework层
 * RILJ和IMS位于frameworks/opt/telephony
 * 高通的ims位于vendor/qcom/proprietary/telephony-apps/ims
+* ims的ImsSenderRxr.java类似RILJ和rild通信
+
+`#define QCRIL_QMI_IMS_SOCKET_PATH "/dev/socket/qmux_radio/rild_ims"` //@rild
+
 # PhoneApp
 * 位于packages/services/Telephony
 
