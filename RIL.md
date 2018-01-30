@@ -24,3 +24,7 @@
 * 高通的ims位于vendor/qcom/proprietary/telephony-apps/ims
 # PhoneApp
 * 位于packages/services/Telephony
+
+# 附图
+
+![rild arch](https://github.com/waresun/docs/blob/master/rild.gif)
