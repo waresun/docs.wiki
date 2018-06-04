@@ -31,3 +31,7 @@
 `cd build/Release`
 
 `sudo -s ./st-flash write cywee.bin 0x8000000`
+
+6. COM log
+
+`sudo apt-get install minicom`
