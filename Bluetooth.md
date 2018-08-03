@@ -73,4 +73,16 @@ Definitions for Link Control Commands
 ## UUIDS
 1. 写BTM_AddEirService
 
+`bta_dm_eir_update_uuid do BTM_AddEirService`
+
+`bta_sys_eir_register(bta_dm_eir_update_uuid)`
+
+`bta_sys_add_uuid is the final api to BTM_AddEirService`
+
 2. 读BTM_GetEirSupportedServices
+
+3. service of uuids
+
+`btif_enable_service is the api to enable service of uuids`
+
+`btif_dm_execute_service_request do btif_in_execute_service_request task and send the UUID_PROPERTY_CHANGED event to the upper layer`
