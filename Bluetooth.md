@@ -69,6 +69,7 @@ Definitions for Link Control Commands
 ## Control log out:
 /etc/bluetooth/bt_stack.conf
 
+btsnoop hci log：bt_stack.conf可以设置hci log文件路径，生成的log用wireshark分析。
 
 ## UUIDS
 1. 写BTM_AddEirService
