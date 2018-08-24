@@ -20,3 +20,26 @@
 `kpd_pwrkey_pmic_handler(unsigned long pressed) {kpd_pmic_pwrkey_hal(pressed);}`
 
 `kpd_pmic_pwrkey_hal(unsigned long pressed) {nput_report_key(kpd_input_dev, kpd_dts_data.kpd_sw_pwrkey, pressed);}`
+
+## LEDS
+drivers/misc/mediatek/leds:
+late_initcall(bct3399_led_init);
+platform_driver_register(&bct3399_led_driver);
+.probe          = bct3399_led_probe,
+led_classdev_register(&pdev->dev, &bct3399_red_led);
+static struct led_classdev bct3399_blue_led = {
+        .name           = "bct3399_blue",
+        .brightness_set = bct3399_blue_set,
+
+};
+bct_set_channel_blue_brightness(value);
+bct3299_write_byte
+bct3299/bct_mtk_eng
+
+
+
+module_init(mt65xx_leds_init);
+platform_driver_register(&mt65xx_leds_driver)
+.probe = mt65xx_leds_probe
+i2c_add_driver(&led_i2c_driver)
+
