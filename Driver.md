@@ -71,3 +71,30 @@ above kernel, HAL has /sys/class/leds, power service has light service as local 
        led_cdev->brightness_set(led_cdev, value);
 
        }
+# 附录
+
+给内核设备驱动增加sysfs调试文件：
+
+第一步：分别实现读和写的方法，命名规范是"文件名_show"和"文件名_store"。
+
+    `static ssize_t <filename>_show(struct device *dev, struct device_attribute *attr, char *buf)`
+
+    `static ssize_t <filename>_store(struct device *dev, struct device_attribute *attr, const char *buf, size_t count)`
+第二步：用宏构造相关结构体。（整体替换<filename>为需要增加的文件名）
+
+    `#define DEVICE_ATTR_RW(_name) \  `
+    `struct device_attribute dev_attr_##_name = __ATTR_RW(_name)  `
+
+    `#define __ATTR_RW(_name) __ATTR(_name, (S_IWUSR | S_IRUGO),     \  `
+         `_name##_show, _name##_store)  `
+
+    `#define __ATTR(_name, _mode, _show, _store) {               \  `
+        `.attr = {.name = __stringify(_name), .mode = _mode },       \  `
+        `.show   = _show,                        \  `
+        `.store  = _store,                       \  `
+    `} `
+第三步：在驱动程序的入口和结束的地方分别创建和删除文件，其中attr的名字应该是dev_attr_##_name处理后的名字，即dev_attr_<filename>。
+
+    `void device_remove_file (struct device * dev, struct device_attribute * attr);`
+
+    `int device_create_file (struct device * dev, const struct device_attribute * attr);`
