@@ -26,13 +26,19 @@ above kernel, HAL has /sys/class/leds, power service has light service as local 
 
 `drivers/misc/mediatek/leds:`
 
-`late_initcall(bct3399_led_init);`
+1. `late_initcall(bct3399_led_init);`
 
-`platform_driver_register(&bct3399_led_driver);`
+2. `platform_driver_register(&bct3399_led_driver);`
 
-`.probe          = bct3399_led_probe,`
+3. `.probe          = bct3399_led_probe,`
+4.
 
-`led_classdev_register(&pdev->dev, &bct3399_red_led);`
+       `static int bct3399_led_probe(struct platform_device *pdev){`
+
+       `led_classdev_register(&pdev->dev, &bct3399_red_led);`
+
+       `}`
+5.
 
        `static struct led_classdev bct3399_blue_led = {`
 
@@ -42,16 +48,26 @@ above kernel, HAL has /sys/class/leds, power service has light service as local 
 
        `};`
 
-`bct_set_channel_blue_brightness(value);`
+6. `bct_set_channel_blue_brightness(value);`
 
-`bct3299_write_byte`
+7. `bct3299_write_byte`
 
-`bct3299/bct_mtk_eng binary`
+8. `bct3299/bct_mtk_eng binary`
 
+`drivers/leds:`
 
+1. static DEVICE_ATTR_RW(brightness);
+2.
 
-`module_init(mt65xx_leds_init);`
-`platform_driver_register(&mt65xx_leds_driver)`
-`.probe = mt65xx_leds_probe`
-`i2c_add_driver(&led_i2c_driver)`
+       brightness_store(struct device *dev..) {
 
+       __led_set_brightness(led_cdev, state);
+
+       }
+3.
+
+       __led_set_brightness() {
+
+       led_cdev->brightness_set(led_cdev, value);
+
+       }
