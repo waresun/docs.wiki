@@ -22,24 +22,36 @@
 `kpd_pmic_pwrkey_hal(unsigned long pressed) {nput_report_key(kpd_input_dev, kpd_dts_data.kpd_sw_pwrkey, pressed);}`
 
 ## LEDS
-drivers/misc/mediatek/leds:
-late_initcall(bct3399_led_init);
-platform_driver_register(&bct3399_led_driver);
-.probe          = bct3399_led_probe,
-led_classdev_register(&pdev->dev, &bct3399_red_led);
-static struct led_classdev bct3399_blue_led = {
-        .name           = "bct3399_blue",
-        .brightness_set = bct3399_blue_set,
+above kernel, HAL has /sys/class/leds, power service has light service as local service. light service know HAL
 
-};
-bct_set_channel_blue_brightness(value);
-bct3299_write_byte
-bct3299/bct_mtk_eng
+`drivers/misc/mediatek/leds:`
+
+`late_initcall(bct3399_led_init);`
+
+`platform_driver_register(&bct3399_led_driver);`
+
+`.probe          = bct3399_led_probe,`
+
+`led_classdev_register(&pdev->dev, &bct3399_red_led);`
+
+       `static struct led_classdev bct3399_blue_led = {`
+
+        `.name           = "bct3399_blue",`
+
+        `.brightness_set = bct3399_blue_set,`
+
+       `};`
+
+`bct_set_channel_blue_brightness(value);`
+
+`bct3299_write_byte`
+
+`bct3299/bct_mtk_eng binary`
 
 
 
-module_init(mt65xx_leds_init);
-platform_driver_register(&mt65xx_leds_driver)
-.probe = mt65xx_leds_probe
-i2c_add_driver(&led_i2c_driver)
+`module_init(mt65xx_leds_init);`
+`platform_driver_register(&mt65xx_leds_driver)`
+`.probe = mt65xx_leds_probe`
+`i2c_add_driver(&led_i2c_driver)`
 
