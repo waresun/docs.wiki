@@ -90,7 +90,7 @@ above kernel, HAL has /sys/class/leds, power service has light service as local 
        }
 # 附录
 
-给内核设备驱动增加sysfs调试文件：
+## 1. 给内核设备驱动增加sysfs调试文件：
 
 第一步：分别实现读和写的方法，命名规范是"文件名_show"和"文件名_store"。
 
@@ -115,3 +115,12 @@ above kernel, HAL has /sys/class/leds, power service has light service as local 
     `void device_remove_file (struct device * dev, struct device_attribute * attr);`
 
     `int device_create_file (struct device * dev, const struct device_attribute * attr);`
+
+
+## 2. 对于实现一个linux下的设备驱动，可以划分为两大步：
+1、设备注册；
+2、驱动注册。
+ 
+当然，其中还有一些细节问题：
+1、驱动的probe函数
+2、驱动和设备是怎么进行绑定的。
