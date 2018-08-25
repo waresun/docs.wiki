@@ -3,23 +3,40 @@
 
 `drivers/misc/mediatek/power:`
 
-`module_platform_driver(pmic_mt6397_driver);`
+1. `module_platform_driver(pmic_mt6397_driver);`
 
-`pmic_mt6397_driver = {.probe  = pmic_mt6397_probe,}`
+2. `pmic_mt6397_driver = {.probe  = pmic_mt6397_probe,}`
 
-`pmic_mt6397_probe(struct platform_device *pdev){mt6397_irq_handler_init(chip);}`
+3. `pmic_mt6397_probe(struct platform_device *pdev){mt6397_irq_handler_init(chip);}`
 
-`mt6397_irq_handler_init(struct mt6397_chip_priv *chip){for(data in mt6397_irqs) {request_threaded_irq(data->irq_id, NULL, data->action_fn)}}`
+4. 
 
-`mt6397_irqs[] = {{ .name = "mt6397_pwrkey", .irq_id = MT6397_IRQ_PWRKEY, .action_fn = pwrkey_int_handler },}`
+    `mt6397_irq_handler_init(struct mt6397_chip_priv *chip){`
 
-`pwrkey_int_handler(int irq, void *dev_id) { kpd_pwrkey_pmic_handler(0x1); }`
+    `for(data in mt6397_irqs) {`
+
+    `request_threaded_irq(data->irq_id, NULL, data->action_fn)`
+
+    `}}`
+5.
+
+    `mt6397_irqs[] = {{`
+
+    `.name = "mt6397_pwrkey",`
+
+    `.irq_id = MT6397_IRQ_PWRKEY,`
+
+    `.action_fn = pwrkey_int_handler`
+
+    `},}`
+
+6. `pwrkey_int_handler(int irq, void *dev_id) { kpd_pwrkey_pmic_handler(0x1); }`
 
 `drivers/input/keyboard/mediatek:`
 
-`kpd_pwrkey_pmic_handler(unsigned long pressed) {kpd_pmic_pwrkey_hal(pressed);}`
+7. `kpd_pwrkey_pmic_handler(unsigned long pressed) {kpd_pmic_pwrkey_hal(pressed);}`
 
-`kpd_pmic_pwrkey_hal(unsigned long pressed) {nput_report_key(kpd_input_dev, kpd_dts_data.kpd_sw_pwrkey, pressed);}`
+8. `kpd_pmic_pwrkey_hal(unsigned long pressed) {input_report_key(kpd_input_dev, kpd_dts_data.kpd_sw_pwrkey, pressed);}`
 
 ## LEDS
 above kernel, HAL has /sys/class/leds, power service has light service as local service. light service know HAL
