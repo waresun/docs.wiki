@@ -11,3 +11,7 @@ NDEBUG 是总开关，默认在编译参数中加入
 打开ALOGD：#define LOG_NDDEBUG 0
 
 打开全部LOG：#undef NDEBUG
+
+# 2. start/stop system
+
+adb shell start or stop -->  /system/bin/start or stop  --> toolbox --> ctrl-start or stop
