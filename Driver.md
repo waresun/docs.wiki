@@ -124,3 +124,9 @@ above kernel, HAL has /sys/class/leds, power service has light service as local 
 当然，其中还有一些细节问题：
 1、驱动的probe函数
 2、驱动和设备是怎么进行绑定的。
+
+
+make -j4 -C common/kernel-3.18 O=/home/sunwei/work/ares/out/target/product/em_tf100_l3mme/obj/KERNEL_OBJ ARCH=arm64 CROSS_COMPILE=/home/sunwei/work/ares/prebuilts/gcc/linux-x86/aarch64/aarch64-linux-android-4.9/bin/aarch64-linux-android- ROOTDIR=/home/sunwei/work/ares  ../../../drivers/misc/mediatek/.vendor/em_tf100_l3mme/kernel-3.18/configs/em_tf100_l3mme_defconfig
+
+
+make -j20 -C kernel O=../out/target/product/venus/obj/KERNEL_OBJ ARCH=arm CROSS_COMPILE=/home/sunwei/venus/prebuilts/gcc/linux-x86/arm/arm-eabi-4.8/bin/arm-eabi- msm8909-1gb_defconfig
