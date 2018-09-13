@@ -15,3 +15,19 @@ NDEBUG 是总开关，默认在编译参数中加入
 # 2. start/stop system
 
 adb shell start or stop -->  /system/bin/start or stop  --> toolbox --> ctrl-start or stop
+
+# 3. Direct Boot Mode
+
+android:directBootAware标志位如何生效：
+
+            startPersistentApps(PackageManager.MATCH_DIRECT_BOOT_AWARE); //when systemReady
+
+     /**
+     * Update given flags based on encryption status of current user when queryIntentActivitiesInternal
+     */
+
+            if (getUserManagerInternal().isUserUnlockingOrUnlocked(userId)) {
+                flags |= PackageManager.MATCH_DIRECT_BOOT_AWARE | MATCH_DIRECT_BOOT_UNAWARE;
+            } else {
+                flags |= PackageManager.MATCH_DIRECT_BOOT_AWARE;
+            }
