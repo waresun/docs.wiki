@@ -7,6 +7,8 @@ Installing the JDK
     $ sudo update-alternatives --config java
     $ sudo update-alternatives --config javac
 
+for openjdk7 refer to https://askubuntu.com/questions/761127/how-do-i-install-openjdk-7-on-ubuntu-16-04-or-higher
+
 Installing required packages (Ubuntu 14.04)
 
     $ sudo apt-get install git-core gnupg flex bison gperf build-essential \
