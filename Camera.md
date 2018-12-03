@@ -17,4 +17,4 @@ DVP/MIPI软件接口有FIMC，V4L2, I2C接口。摄像头驱动是如何配置�
 
 4.1 平台数据中定义3个数据结构fimc_plat，s3c_platform_camera（字段type取值DVP/MIPI,i2c_busnum取值I2C总线编号)，i2c_board_info。当平台代码注册fimc_plat后FIMC驱动在probe函数中会获取到平台camera信息，再调用v4l2_i2c_new_subdev_board函数向I2C总线添加一个i2c设备，且向v4l2子系统注册一个v4l2子设备（sub-dev）。
 
-4.2 驱动匹配平台数据，调用i2c_add_driver提供i2c驱动的probe函数，probe函数创建subdev，且调用v4l2_i2c_subdev_init(sd, client, &ov9650_ops)这个函数把v4l2-subdev和i2c_client互相关联起来(工具函数v4l2_get_subdevdata和i2c_get_clientdata)。以后v4L2接口的v4l2_subdev_call都会落实到i2c函数上(i2c_master_send，i2c_transfer)。总结就是驱动实现：i2c之driver的probe函数，v4L2的ops和ctrls，i2c函数调用，reg各种值。
+4.2 驱动匹配平台数据，调用i2c_add_driver提供i2c驱动的probe函数，probe函数创建subdev，且调用v4l2_i2c_subdev_init(sd, client, &ov9650_ops)这个函数把v4l2-subdev和i2c_client互相关联起来(工具函数v4l2_get_subdevdata和i2c_get_clientdata)。以后v4L2接口的v4l2_subdev_call都会落实到i2c函数上(i2c_master_send，i2c_transfer)。总结就是驱动实现：i2c之driver的probe函数，v4L2的ops和ctrls，i2c函数调用，reg数值表。
