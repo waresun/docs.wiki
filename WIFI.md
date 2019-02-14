@@ -39,6 +39,8 @@
 
 数据发送/接收:
 
+0. 芯片会将802.11数据转换成802.3数据，所以接收的芯片数据分ETHER_TYPE_BRCM和ETHER_TYPE_IP类数据。这里假设受到的都是ETHER_TYPE_IP类数据给上层net处理，后面wifi控制部分会将ETHER_TYPE_BRCM转换成event给wpa_supplicant处理。
+
 1. 接收dhd_linux.c + dhd_sdio.c :
 
 dhdsdio_probe时候dhd_attach会“Set up the bottom half handler”,dhd_dpc_thread.在这个thread中顺序dhd_bus_dpc,dhdsdio_dpc,dhdsdio_readframes,dhd_rx_frame,netif_rx. dhd_attach设置的中断方式是空的，不处理数据。
