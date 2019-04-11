@@ -60,6 +60,8 @@ wpa_supplicant和kernel（driver）通信接口主要包括三种重要的接口
 
 打开/关闭wifi(SIOCSIFFLAGS)(ifconfig wlan0 up/down)：
 
+-1. dhd_register_if register_netdevice "net->name = wlan" 和net_device_ops(.ndo_open = dhd_open)
+
 0. AF_INET的(inet_family_ops)inet_create create an inet socket时，sock->ops->ioctl = inet_ioctl
 
 1. sock_ioctl -> sock_do_ioctl -> inet_ioctl -> dev_change_flags -> __dev_change_flags -> __dev_open -> ndo_open -> dhd_open -> wl_android_wifi_on
