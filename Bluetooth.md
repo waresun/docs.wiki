@@ -87,3 +87,6 @@ btsnoop hci log：bt_stack.conf可以设置hci log文件路径，生成的log用
 `btif_enable_service is the api to enable service of uuids`
 
 `btif_dm_execute_service_request do btif_in_execute_service_request task and send the UUID_PROPERTY_CHANGED event to the upper layer`
+
+Reference:
+1. [ATT packet size](https://punchthrough.com/pt-blog-post/maximizing-ble-throughput-part-2-use-larger-att-mtu/)
